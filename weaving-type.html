@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#152932"><title>织字成诗 · Weaving Time</title>
+  <link rel="stylesheet" href="woven-type.css">
+  <script defer src="vendor/p5.min.js"></script><script defer src="woven-type.js"></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"><i></i><i></i></div>
+  <header><a href="index.html" class="brand">✳ <span>WEAVING TIME</span></a><a class="back" href="index.html">↖ 返回开始页</a></header>
+  <main>
+    <section class="type-heading"><span class="eyebrow">02 / WOVEN WORDS</span><h1>织字成诗</h1><p>写下文字，让小蜘蛛把它慢慢织成丝。</p></section>
+    <div id="type-canvas" role="img" aria-label="蜘蛛逐根编织的文字画布"></div>
+    <section class="type-editor" aria-label="编织文字控制">
+      <label for="type-input">你想织下什么？<span id="type-count">0 / 40</span></label>
+      <textarea id="type-input" rows="2" placeholder="写下一句话，也可以换行…" spellcheck="false">Weaving Time</textarea>
+      <div class="editor-actions"><span id="type-state" role="status" aria-live="polite">正在准备字体…</span><button id="type-replay" type="button" disabled>重新编织</button><button id="type-finish" type="button" disabled>直接完成编织 ↗</button></div>
+      <div class="progress-track" aria-hidden="true"><i id="type-progress"></i></div>
+      <p class="type-note">输入即开始编织 · 中文 / English · 最多 40 个字符</p>
+    </section>
+  </main>
+  <footer><span>EVERY WORD, A THREAD.</span><span>一根丝，留住一句话。</span></footer>
+</body></html>
