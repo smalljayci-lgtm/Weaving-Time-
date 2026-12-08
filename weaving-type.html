@@ -4,21 +4,36 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#152932"><title>织字成诗 · Weaving Time</title>
   <link rel="stylesheet" href="woven-type.css">
-  <script defer src="vendor/p5.min.js"></script><script defer src="woven-type.js"></script>
+  <link rel="stylesheet" href="typography.css">
+  <script defer src="vendor/p5.min.js"></script>
+  <script defer src="hand-gestures.js"></script><script defer src="hand-controller.js?v=20261022-2"></script>
+  <script defer src="silk-physics.js"></script><script defer src="woven-viewer.js"></script><script defer src="woven-type.js"></script>
+  <script defer src="silk-audio.js"></script>
 </head>
 <body>
   <div class="atmosphere" aria-hidden="true"><i></i><i></i></div>
   <header><a href="index.html" class="brand">✳ <span>WEAVING TIME</span></a><a class="back" href="index.html">↖ 返回开始页</a></header>
   <main>
-    <section class="type-heading"><span class="eyebrow">02 / WOVEN WORDS</span><h1>织字成诗</h1><p>写下文字，让小蜘蛛把它慢慢织成丝。</p></section>
+    <section class="type-heading"><span class="eyebrow">02 / WOVEN WORDS</span><h1>织字成诗</h1><p>把想说的话留在丝间</p></section>
     <div id="type-canvas" role="img" aria-label="蜘蛛逐根编织的文字画布"></div>
     <section class="type-editor" aria-label="编织文字控制">
       <label for="type-input">你想织下什么？<span id="type-count">0 / 40</span></label>
       <textarea id="type-input" rows="2" placeholder="写下一句话，也可以换行…" spellcheck="false">Weaving Time</textarea>
-      <div class="editor-actions"><span id="type-state" role="status" aria-live="polite">正在准备字体…</span><button id="type-replay" type="button" disabled>重新编织</button><button id="type-finish" type="button" disabled>直接完成编织 ↗</button></div>
-      <div class="progress-track" aria-hidden="true"><i id="type-progress"></i></div>
+      <div class="editor-actions"><span id="type-state" role="status" aria-live="polite">正在准备字体…</span><button id="type-replay" type="button" disabled>重新编织</button><button id="type-finish" type="button" disabled>直接完成编织 ↗</button><button id="type-watch" type="button" disabled>观赏 ⛶</button></div>
+      <input id="type-progress" class="weave-timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="编织进度，可拖动快进或回退" disabled>
+      <p class="timeline-hint">拖动进度条，回看或快进编织过程。</p>
       <p class="type-note">输入即开始编织 · 中文 / English · 最多 40 个字符</p>
     </section>
   </main>
   <footer><span>EVERY WORD, A THREAD.</span><span>一根丝，留住一句话。</span></footer>
+  <section id="woven-viewer" hidden role="dialog" aria-modal="true" aria-label="全屏观赏与蛛丝互动">
+    <canvas id="viewer-canvas" aria-label="食指触碰后带动弹性蛛丝，拉远断开；也支持鼠标按住拖动" tabindex="0"></canvas>
+    <div class="viewer-top"><span>WOVEN WORDS / 观赏</span><button id="viewer-close" type="button">退出观赏 ×</button></div>
+    <div class="viewer-bottom"><p id="viewer-hint" role="status">无需捏合，触碰丝线后带动它，弹性拉伸后才断开。也可以按住鼠标拖动。</p><div><button id="hands" type="button" aria-pressed="false" aria-controls="hand-panel"><span id="hands-label">开启手势</span></button><button id="viewer-restore" type="button">恢复蛛网</button><span id="viewer-damage">断丝 0</span></div></div>
+    <aside id="hand-panel" class="viewer-hand-panel" hidden aria-label="摄像头手势预览">
+      <div class="hand-panel-title"><span id="hand-status" role="status">准备手势识别</span><button id="hand-close" type="button" aria-label="关闭摄像头">×</button></div>
+      <div class="camera-frame"><video id="hand-video" autoplay muted playsinline></video><canvas id="hand-preview" width="320" height="240" aria-hidden="true"></canvas></div>
+      <p id="gesture-feedback" role="status">食指触碰后带动丝线，拉远才断，无需捏合</p><p class="camera-note">画面仅在本机处理 · 不上传、不录制</p>
+    </aside>
+  </section>
 </body></html>

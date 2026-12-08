@@ -84,7 +84,7 @@
     handControl=new HandController({
       isInteractive:()=>entered&&!paused,
       modeChanged:updateInputMode,
-      hands:hands=>{handPoints=hands;if(!hands.length){guideTarget=null;guideUntil=0;if(handControl?.enabled)handControl.hint('让双手进入画面');}},
+      hands:hands=>{handPoints=hands;if(entered&&!paused)for(const t of hands){const p=position(t);window.SilkAudio?.touch(web,p.x,p.y,.5,'hand:'+t.id);}if(!hands.length){guideTarget=null;guideUntil=0;if(handControl?.enabled)handControl.hint('让双手进入画面');}},
       guide:t=>{
         guideUntil=performance.now()+650;
         if(performance.now()-lastGuide<350)return;lastGuide=performance.now();
@@ -311,9 +311,6 @@
     if(message!==lastStatus){$('spider-state').textContent=message;lastStatus=message;}
     if($('season-en').textContent!==debris.season.en){$('season-en').textContent=debris.season.en;$('season-name').textContent=debris.season.name;}
     $('season-name').style.color=debris.season.light;
-    const caught=debris.items.filter(item=>item.edge?.active).length,drifting=debris.items.filter(item=>!item.edge&&!item.falling).length;
-    const count=`风中 ${drifting} · 挂网 ${caught}`;
-    if($('debris-count').textContent!==count)$('debris-count').textContent=count;
   }
   new p5(p=>{
     p.setup=()=>{

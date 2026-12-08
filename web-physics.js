@@ -29,7 +29,7 @@
       }
     }
     nearest(x,y,maxDistance=38){let chosen=null,best=maxDistance*maxDistance;for(const n of this.nodes){if(n.fixed)continue;const d=(n.x-x)**2+(n.y-y)**2;if(d<best){best=d;chosen=n;}}return chosen;}
-    breakEdge(e){if(!e.active)return;e.active=false;e.age=0;this.broken.push(e);const dx=(e.b.x-e.a.x)*.06,dy=(e.b.y-e.a.y)*.06;if(!e.a.fixed){e.a.px-=dx;e.a.py-=dy;}if(!e.b.fixed){e.b.px+=dx;e.b.py+=dy;}}
+    breakEdge(e){if(!e.active)return;globalThis.SilkAudio?.tear();e.active=false;e.age=0;this.broken.push(e);const dx=(e.b.x-e.a.x)*.06,dy=(e.b.y-e.a.y)*.06;if(!e.a.fixed){e.a.px-=dx;e.a.py-=dy;}if(!e.b.fixed){e.b.px+=dx;e.b.py+=dy;}}
     repair(e){if(e.active)return;e.active=true;e.age=0;this.broken=this.broken.filter(b=>b!==e);}
     blow(strength=1){this.gust=Math.max(.35,Math.min(1.4,strength));}
     step(dt,drag=null,allowTearing=true,loads=null){

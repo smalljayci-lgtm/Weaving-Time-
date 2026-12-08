@@ -8,6 +8,7 @@
   <title>织住时间 · Weaving Time</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="launch.css">
+  <link rel="stylesheet" href="typography.css">
   <script defer src="vendor/p5.min.js"></script>
   <script defer src="web-physics.js"></script>
   <script defer src="hand-gestures.js"></script>
@@ -16,14 +17,18 @@
   <script defer src="season-debris.js"></script>
   <script defer src="launch-title.js"></script>
   <script defer src="sketch.js"></script>
+  <script defer src="silk-audio.js"></script>
 </head>
 <body class="is-launch">
   <main id="experience" aria-label="织住时间互动蛛网">
     <div id="canvas-holder" inert aria-hidden="true" aria-label="拖动蛛丝，轻触震动；使用下方按钮制造风或重新织网"></div>
     <div class="vignette" aria-hidden="true"></div>
     <header>
-      <button class="wordmark" id="home" type="button" aria-label="返回作品介绍"><span class="mark" aria-hidden="true">✳</span> WEAVING TIME</button>
-      <div class="edition"><span class="live-dot"></span> 交互习作 <span class="edition-number">NO. 001</span></div>
+      <div class="sound-modes" role="group" aria-label="演奏方式">
+        <button id="sound-mode-spider" type="button" aria-pressed="true">蜘蛛演奏</button>
+        <button id="sound-mode-touch" type="button" aria-pressed="false">触网演奏</button>
+      </div>
+      <button class="home-back" id="home" type="button" aria-label="返回首页"><span aria-hidden="true">←</span> 返回首页</button>
     </header>
     <section class="launch-screen" id="launch-screen" aria-labelledby="launch-title">
       <svg class="launch-atmosphere" viewBox="0 0 1200 850" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -48,14 +53,22 @@
             <g id="title-spider" fill="#d9d2b6" stroke="#d9d2b6" stroke-width="1" stroke-linecap="round"><path fill="none" d="M-2-2L-10-10L-12-18M-3 0L-12-4L-16-12M-3 3L-13 5L-15 14M-2 5L-9 12L-10 19M2-2L10-10L12-18M3 0L12-4L16-12M3 3L13 5L15 14M2 5L9 12L10 19"/><ellipse cy="4" rx="3.5" ry="6"/><ellipse cy="-4" rx="2.2" ry="3"/></g>
           </svg>
         </h1>
-        <p class="silk-chinese">织 住 时 间</p>
+        <p class="silk-chinese">织住时间</p>
         <p class="subtitle">每一次断裂，都有新的连接。</p>
-        <div class="launch-entries">
-          <button class="entry-card" id="start" type="button" disabled><span class="entry-number">01 / INTERACTIVE WEB</span><span class="entry-name">开始编织 <span aria-hidden="true">↗</span></span><span class="entry-detail">以手牵丝，让风经过。</span></button>
-          <a class="entry-card" id="future-entry" href="weaving-type.html" style="text-decoration:none"><span class="entry-number">02 / WOVEN WORDS</span><span class="entry-name">织字成诗 <span aria-hidden="true">↗</span></span><span class="entry-detail">写下一句话，让蜘蛛织成丝。</span></a>
-        </div>
+        <span class="launch-caption">SILK / WIND / TIME <span>一根丝，一点时间。</span></span>
       </div>
-      <span class="launch-caption">SILK / WIND / TIME <span>一根丝，一点时间。</span></span>
+      <div class="launch-options">
+        <div class="launch-editorial"><span>A SMALL WORLD,<br>WOVEN SLOWLY.</span><span>EVERY BROKEN THREAD<br>FINDS A NEW BEGINNING.</span></div>
+        <svg class="entry-web" viewBox="0 0 1200 650" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8">
+          <path d="M0 40L600 325L1200 610M0 610L600 325L1200 40M600 0V650M0 325H1200M200 0L600 325L1000 650M1000 0L600 325L200 650M0 160L600 325L1200 490M0 490L600 325L1200 160"/>
+          <path d="M520 260Q600 290 680 260Q650 325 680 390Q600 365 520 390Q550 325 520 260ZM440 195Q600 245 760 195Q710 325 760 455Q600 410 440 455Q490 325 440 195ZM360 130Q600 200 840 130Q770 325 840 520Q600 455 360 520Q430 325 360 130ZM280 65Q600 155 920 65Q830 325 920 585Q600 500 280 585Q370 325 280 65ZM200 0Q600 110 1000 0Q890 325 1000 650Q600 545 200 650Q310 325 200 0"/>
+        </g></svg>
+        <div class="launch-entries">
+          <button class="entry-card" id="start" type="button" disabled><span class="entry-name">开始编织</span><span class="entry-detail">以手牵丝，让风经过。</span></button>
+          <a class="entry-card" id="future-entry" href="weaving-type.html" style="text-decoration:none"><span class="entry-name">织字成诗</span><span class="entry-detail">写下一句话，让蜘蛛织成丝。</span></a>
+        </div>
+        <span class="launch-caption">SILK / WIND / TIME <span>一根丝，一点时间。</span></span>
+      </div>
     </section>
     <aside class="readout" id="web-readout" inert aria-hidden="true" aria-label="蛛网状态">
       <span class="tiny-label">THE WEB REMEMBERS</span>
@@ -66,7 +79,6 @@
         <div><span class="tiny-label" id="season-en">SPRING</span><strong id="season-name" aria-live="polite">春 · 花瓣</strong></div>
         <button id="season-next" type="button" title="切换到下一季">下一季 <span aria-hidden="true">↗</span></button>
       </div>
-      <p id="debris-count">风中 0 · 挂网 0</p>
     </aside>
     <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
