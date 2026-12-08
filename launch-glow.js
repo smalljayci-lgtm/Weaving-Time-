@@ -1,7 +1,8 @@
 /* Soft, independently breathing fireflies. No animation frame loop needed. */
 (()=>{
- const layer=document.querySelector('.launch-fireflies');if(!layer)return;
+ const layers=document.querySelectorAll('.launch-fireflies');if(!layers.length)return;
  let seed=1907;const random=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};
+ for(const layer of layers){
  const fragment=document.createDocumentFragment();
  for(let i=0;i<48;i++){
   const mote=document.createElement('i'),light=document.createElement('span');
@@ -14,4 +15,5 @@
  layer.append(fragment);
  const visibility=()=>layer.classList.toggle('glow-paused',document.hidden);
  document.addEventListener('visibilitychange',visibility);visibility();
+ }
 })();

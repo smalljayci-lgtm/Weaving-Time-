@@ -76,6 +76,7 @@ body>footer{font-size:13px;line-height:1.7;letter-spacing:1px}
 /* Functional text uses a quiet sans serif; the woven artwork keeps its fonts. */
 #launch-screen>.intro{isolation:isolate}
 .launch-fireflies{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.launch-screen .launch-options .launch-entries{z-index:2}
 .launch-fireflies i{position:absolute;width:var(--glow-size);height:var(--glow-size);pointer-events:none;animation:firefly-float var(--glow-float) ease-in-out var(--glow-delay) infinite alternate;animation-play-state:paused}
 .launch-fireflies i span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow-color),.95) 0%,rgba(var(--glow-color),.5) 25%,rgba(var(--glow-color),0) 75%);box-shadow:0 0 8px 2px rgba(var(--glow-color),.18),0 0 24px 6px rgba(var(--glow-color),.08);animation:firefly-breathe var(--glow-blink) ease-in-out var(--glow-delay) infinite;animation-play-state:paused}
 .launch-fireflies .glow-large span{filter:blur(.8px);box-shadow:0 0 24px 8px rgba(var(--glow-color),.2),0 0 60px 20px rgba(var(--glow-color),.09)}
