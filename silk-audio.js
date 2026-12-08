@@ -6,7 +6,29 @@
  try{if(localStorage.getItem('silk-performance-mode')==='touch')performanceMode='touch';}catch{}
  function setPerformanceMode(mode){if(mode!=='spider'&&mode!=='touch')return;performanceMode=mode;cooldown.clear();touchHistory.clear();if(window.__weaving)spiderPositions.delete(window.__weaving.web);lastWeave=0;lastNote=0;for(const [id,value] of [['sound-mode-spider','spider'],['sound-mode-touch','touch']])document.getElementById(id)?.setAttribute('aria-pressed',String(mode===value));try{localStorage.setItem('silk-performance-mode',mode);}catch{}}
  let ambience;
- function atmosphere(active){if(!ctx)return;if(!ambience){const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),breath=ctx.createGain(),lfo=ctx.createOscillator(),depth=ctx.createGain();source.buffer=noise;source.loop=true;filter.type='bandpass';filter.Q.value=.55;gain.gain.value=0;breath.gain.value=.018;lfo.frequency.value=.055;depth.gain.value=.003;source.connect(filter);filter.connect(breath);breath.connect(gain);gain.connect(master);lfo.connect(depth);depth.connect(breath.gain);source.start();lfo.start();ambience={filter,gain,lfo,duckUntil:0};}const season=window.__weaving?.debris?.season?.en||'SPRING',colors={SPRING:[650,.55,.055],SUMMER:[900,.45,.075],AUTUMN:[370,.65,.04],WINTER:[1450,1.1,.028]},[frequency,q,speed]=colors[season]||colors.SPRING;ambience.filter.frequency.setTargetAtTime(frequency,ctx.currentTime,3);ambience.filter.Q.setTargetAtTime(q,ctx.currentTime,3);ambience.lfo.frequency.setTargetAtTime(speed,ctx.currentTime,3);ambience.gain.gain.setTargetAtTime(active?(ctx.currentTime<ambience.duckUntil?.28:.7):0,ctx.currentTime,active?.9:.2);}
+ const seasonalBeds={
+  HOME:{body:650,q:.55,level:.018,breath:.055,detail:2900,detailQ:.7,detailLevel:0,pulse:.055},
+  SPRING:{body:750,q:.6,level:.022,breath:.14,detail:2900,detailQ:.7,detailLevel:.006,pulse:.6},
+  SUMMER:{body:1700,q:1.8,level:.025,breath:.22,detail:4200,detailQ:4,detailLevel:.014,pulse:32},
+  AUTUMN:{body:260,q:.6,level:.026,breath:.08,detail:850,detailQ:.5,detailLevel:.012,pulse:.27},
+  WINTER:{body:140,q:.8,level:.018,breath:.035,detail:5600,detailQ:1.7,detailLevel:.009,pulse:.065}
+ };
+ function atmosphere(active){
+  if(!ctx)return;
+  if(!ambience){
+   const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),breath=ctx.createGain(),lfo=ctx.createOscillator(),depth=ctx.createGain(),detail=ctx.createBiquadFilter(),texture=ctx.createGain(),pulse=ctx.createOscillator(),pulseDepth=ctx.createGain();
+   source.buffer=noise;source.loop=true;filter.type='bandpass';detail.type='bandpass';gain.gain.value=0;breath.gain.value=0;texture.gain.value=0;depth.gain.value=.003;
+   source.connect(filter);filter.connect(breath);breath.connect(gain);source.connect(detail);detail.connect(texture);texture.connect(gain);gain.connect(master);
+   lfo.connect(depth);depth.connect(breath.gain);pulse.connect(pulseDepth);pulseDepth.connect(texture.gain);source.start();lfo.start();pulse.start();
+   ambience={filter,gain,breath,lfo,detail,texture,pulse,pulseDepth,duckUntil:0,season:null};
+  }
+  const season=window.__weaving&&!document.body.classList.contains('is-launch')?(window.__weaving.debris?.season?.en||'SPRING'):'HOME';
+  if(ambience.season!==season){const p=seasonalBeds[season]||seasonalBeds.SPRING,t=ctx.currentTime,ramp=1;
+   ambience.filter.frequency.setTargetAtTime(p.body,t,ramp);ambience.filter.Q.setTargetAtTime(p.q,t,ramp);ambience.breath.gain.setTargetAtTime(p.level,t,ramp);ambience.lfo.frequency.setTargetAtTime(p.breath,t,ramp);
+   ambience.detail.frequency.setTargetAtTime(p.detail,t,ramp);ambience.detail.Q.setTargetAtTime(p.detailQ,t,ramp);ambience.texture.gain.setTargetAtTime(p.detailLevel,t,ramp);ambience.pulse.frequency.setTargetAtTime(p.pulse,t,ramp);ambience.pulseDepth.gain.setTargetAtTime(p.detailLevel*.7,t,ramp);ambience.season=season;
+  }
+  ambience.gain.gain.setTargetAtTime(active?(ctx.currentTime<ambience.duckUntil?.28:.7):0,ctx.currentTime,active?.9:.2);
+ }
  function duckAtmosphere(){if(ambience)ambience.duckUntil=ctx.currentTime+.8;}
  let rack=false;
  async function connectRack(){const r=await fetch('http://127.0.0.1:8787/health',{signal:AbortSignal.timeout(1500)});if(!r.ok)throw Error('Rack bridge is unavailable');const data=await r.json();if(!data.bridge)throw Error('Invalid bridge');if(data.rackListening===false)throw Error('RACK_NOT_LISTENING');rack=true;showAudioSource();return {bridge:true,rackConfirmed:!!data.rackConfirmed};}

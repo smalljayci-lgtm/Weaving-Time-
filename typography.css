@@ -1,7 +1,7 @@
 /* Shared local typography for both experiences. Keep font licenses beside assets. */
-@font-face{font-family:"Bangbang Web";src:url("棒棒体/棒棒体-6638.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Josefin Web";src:url("Josefin Slab/JosefinSlab-VariableFont_wght.ttf") format("truetype");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
-@font-face{font-family:"Kids Web";src:url("KIDS DREAM/KIDS DREAM.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E}
+@font-face{font-family:"Bangbang Web";src:url("https://res.cloudinary.com/x9shjvco/raw/upload/v1796706968/%E6%A3%92%E6%A3%92%E4%BD%93-6638.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Josefin Web";src:url("https://res.cloudinary.com/x9shjvco/raw/upload/v1796708401/JosefinSlab-VariableFont_wght.ttf") format("truetype");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:"Kids Web";src:url("https://res.cloudinary.com/x9shjvco/raw/upload/v1796706986/KIDS_DREAM.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E}
 :root{--site-font:"Josefin Web","Bangbang Web",sans-serif;--display-font:"Kids Web","Bangbang Web",serif;--ui-font:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif}
 body,button,input,textarea,select,kbd{font-family:var(--site-font);font-size:16px;line-height:1.65;font-weight:400}
 button.wordmark,.wordmark,.brand span{font-family:var(--display-font);font-size:15px;letter-spacing:2px;line-height:1.4}
@@ -74,13 +74,29 @@ body>footer{font-size:13px;line-height:1.7;letter-spacing:1px}
 @media(max-height:700px) and (min-width:601px){.launch-screen{justify-content:flex-start;padding-top:100px;padding-bottom:75px}.launch-screen h1.silk-title{width:470px}.launch-editorial{top:90px;font-size:11px}.launch-entries{margin-top:18px}.entry-card{min-height:115px;padding:12px 22px;gap:5px}.entry-name{font-size:25px}.entry-detail{font-size:15px}.silk-chinese{font-size:22px}.launch-caption{bottom:18px}}
 
 /* Functional text uses a quiet sans serif; the woven artwork keeps its fonts. */
+#launch-screen>.intro{isolation:isolate}
+.launch-fireflies{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.launch-fireflies i{position:absolute;width:var(--glow-size);height:var(--glow-size);pointer-events:none;animation:firefly-float var(--glow-float) ease-in-out var(--glow-delay) infinite alternate;animation-play-state:paused}
+.launch-fireflies i span{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,rgba(var(--glow-color),.95) 0%,rgba(var(--glow-color),.5) 25%,rgba(var(--glow-color),0) 75%);box-shadow:0 0 8px 2px rgba(var(--glow-color),.18),0 0 24px 6px rgba(var(--glow-color),.08);animation:firefly-breathe var(--glow-blink) ease-in-out var(--glow-delay) infinite;animation-play-state:paused}
+.launch-fireflies .glow-large span{filter:blur(.8px);box-shadow:0 0 24px 8px rgba(var(--glow-color),.2),0 0 60px 20px rgba(var(--glow-color),.09)}
+.is-launch .launch-fireflies i,.is-launch .launch-fireflies i span{animation-play-state:running}
+.is-launch .launch-fireflies.glow-paused i,.is-launch .launch-fireflies.glow-paused i span{animation-play-state:paused}
+#launch-screen .intro h1.silk-title,#launch-screen .intro p.silk-chinese,#launch-screen .intro p.subtitle{z-index:2}
+@keyframes firefly-float{from{transform:translate3d(0,12px,0)}to{transform:translate3d(var(--glow-drift-x),var(--glow-drift-y),0)}}
+@keyframes firefly-breathe{0%,100%{opacity:.06;transform:scale(.65)}35%{opacity:.32}58%{opacity:.9;transform:scale(1.12)}78%{opacity:.2;transform:scale(.85)}}
+@media(max-width:600px){.launch-fireflies i:nth-child(n+29){display:none}}
+@media(prefers-reduced-motion:reduce){.launch-fireflies i,.launch-fireflies i span{animation:none!important}.launch-fireflies i{opacity:.3}.launch-fireflies i:nth-child(3n){display:none}}
+#launch-screen .intro p.silk-chinese:has(img){width:clamp(260px,32vw,580px);max-width:85vw;line-height:0;font-size:0;letter-spacing:0;text-indent:0;margin:10px auto 0;flex-shrink:0}
+#launch-screen .intro p.silk-chinese img{display:block;width:100%;height:auto;object-fit:contain}
+#launch-screen .intro p.silk-chinese,#launch-screen .intro p.subtitle{position:relative;top:clamp(-56px,-4vh,-28px)}
+@media(max-width:600px){#launch-screen .intro p.silk-chinese,#launch-screen .intro p.subtitle{top:-24px}}
 #experience>header:has(.sound-modes){justify-content:space-between;align-items:flex-start;gap:18px}
 .sound-modes{display:flex;gap:4px;padding:4px;border:1px solid #a6b6ab40;border-radius:6px;background:#222b2ac9;backdrop-filter:blur(12px);pointer-events:auto}
 .sound-modes button{font-family:var(--ui-font);font-size:16px;line-height:1.6;height:auto;min-height:42px;padding:8px 18px;letter-spacing:.5px;color:#aebbb1;border:1px solid transparent}
 .sound-modes button[aria-pressed="true"]{color:#f1e6c9;border-color:#d6c39b66;background:#b5b39c24}
 .sound-modes button:hover{color:#eee6cf;background:#b5b39c18}
 @media(max-width:600px){.sound-modes{padding:3px;gap:2px}.sound-modes button{font-size:13px;min-height:38px;padding:7px 9px;letter-spacing:0}#experience>header .home-back{font-size:13px;padding:7px 10px;min-height:44px}#experience>header:has(.sound-modes){gap:8px}}
-#launch-screen>.intro{background:#18313b url("assets/launch-background.webp") center/cover no-repeat}
+#launch-screen>.intro{background:#18313b url("https://res.cloudinary.com/x9shjvco/image/upload/v1796706912/launch-background.webp") center/cover no-repeat}
 #launch-screen>.launch-atmosphere{display:none}
 #launch-screen .intro p.silk-chinese{line-height:1.15;margin-bottom:0}
 #launch-screen .intro p.subtitle{margin-top:6px;line-height:1.45}
@@ -97,11 +113,11 @@ body>footer{font-size:13px;line-height:1.7;letter-spacing:1px}
 #launch-screen>.launch-options>.launch-caption{position:absolute;left:7vw;right:7vw;bottom:max(24px,env(safe-area-inset-bottom));padding:0;z-index:2;display:flex;justify-content:space-between;gap:20px;pointer-events:none}
 @media(max-width:600px){#launch-screen>.launch-options>.launch-caption{left:6vw;right:6vw;bottom:max(20px,env(safe-area-inset-bottom));font-size:11px;gap:12px}}
 .launch-screen .launch-options{height:100svh!important;min-height:100svh!important;background-size:cover!important;background-position:center!important}
-.launch-screen .launch-options:before{inset:0;width:100%;height:100%;background:url("assets/spider-web-overlay.webp") center/100% 100% no-repeat;transform:none;clip-path:none;opacity:.66;mix-blend-mode:screen}
+.launch-screen .launch-options:before{inset:0;width:100%;height:100%;background:url("https://res.cloudinary.com/x9shjvco/image/upload/v1796706912/spider-web-overlay.webp") center/100% 100% no-repeat;transform:none;clip-path:none;opacity:.66;mix-blend-mode:screen}
 .launch-screen .launch-options:after{display:none}
-.launch-screen .launch-options{height:100svh;min-height:620px;padding:0;background:#18313b url("assets/entry-background.webp") center/cover no-repeat;isolation:isolate}
+.launch-screen .launch-options{height:100svh;min-height:620px;padding:0;background:#18313b url("https://res.cloudinary.com/x9shjvco/image/upload/v1796706912/entry-background.webp") center/cover no-repeat;isolation:isolate}
 .launch-options .entry-web{display:none}
-.launch-options:before,.launch-options:after{content:"";position:absolute;pointer-events:none;background:url("assets/entry-web.webp") left top/100% 100% no-repeat;mix-blend-mode:screen;opacity:.66;z-index:-1}
+.launch-options:before,.launch-options:after{content:"";position:absolute;pointer-events:none;background:url("https://res.cloudinary.com/x9shjvco/image/upload/v1796706912/entry-web.webp") left top/100% 100% no-repeat;mix-blend-mode:screen;opacity:.66;z-index:-1}
 .launch-options:before{left:-2%;top:-3%;width:79%;height:95%}
 .launch-options:after{right:-17%;bottom:-35%;width:52%;height:82%;transform:rotate(180deg);clip-path:inset(0 0 0 14%)}
 .launch-screen .launch-options .launch-entries{position:absolute;inset:0;display:block;width:100%;max-width:none;margin:0;border:0}

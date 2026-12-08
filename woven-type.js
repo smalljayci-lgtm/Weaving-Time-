@@ -261,8 +261,8 @@
     pInstance=p;
     p.setup=()=>{
       const host=$('type-canvas'),size=canvasSize();p.createCanvas(size.width,size.height).parent(host);p.pixelDensity(Math.min(devicePixelRatio||1,2));centerCanvas();
-      p.loadFont('Josefin Slab/static/JosefinSlab-Regular.ttf',f=>{english=f;build();},()=>{englishError=true;build();});
-      p.loadFont('棒棒体/棒棒体-6638.otf',f=>{chinese=f;if(Array.from(input.value).some(isChinese))build();},()=>{chineseError=true;if(Array.from(input.value).some(isChinese))build();});
+      p.loadFont('https://res.cloudinary.com/x9shjvco/raw/upload/v1796708421/JosefinSlab-Regular.ttf',f=>{english=f;build();},()=>{englishError=true;build();});
+      p.loadFont('https://res.cloudinary.com/x9shjvco/raw/upload/v1796706968/%E6%A3%92%E6%A3%92%E4%BD%93-6638.otf',f=>{chinese=f;if(Array.from(input.value).some(isChinese))build();},()=>{chineseError=true;if(Array.from(input.value).some(isChinese))build();});
     };
     p.draw=()=>{
       if(document.hidden||window.wovenViewer?.active)return;
